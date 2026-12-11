@@ -1,34 +1,39 @@
+inventario = [
+    ["A1001", "Teclado", 7, 13],
+    ["A1002", "Mouse", 10, 15],
+    ["A1003", "Monitor", 3, 14],
+    ["A1004", "Impresora",  7, 7],
+    ["A1005", "Auriculares", 17, 20],
+    ["A1006", "Camara", 8, 12],
+    ["A1007", "Disco Duro", 10, 10],
+    ["A1008", "Memoria RAM", 1, 15]
+]
+
 def calcular_reabastecimiento(stock_actual, stock_minimo):
     if stock_actual < stock_minimo:
-        return stock_minimo - stock_actual
+        cantidad = stock_minimo - stock_actual
     else:
-        return 0
+        cantidad = 0
+    
+    return cantidad
 
-def main():
+print()
+print("LISTA DE ARTICULOS A REABASTECER")
+print()
 
-    inventario = [
-        [1001, "Teclado", 7, 13],
-        [1002, "Mouse", 20, 10],
-        [1003, "Monitor", 3, 14],
-        [1004, "Impresora", 5, 35],
-        [1005, "Auriculares", 27, 6],
-        [1006, "Camara", 8, 12],
-        [1007, "Disco Duro", 2, 10],
-        [1008, "Memoria RAM", 15, 20]
-    ]
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
 
-    print("LISTA DE ARTICULOS A REABASTECER")
+    cantidad_reabastecer = calcular_reabastecimiento(stock_actual, stock_minimo)
 
-    for codigo, nombre, stock_actual, stock_minimo in inventario:
+    print()
+    print("Codigo del articulo: ", codigo)
+    print("Nombre del articulo: ", nombre)
+    print("Cantidad a reabastecer: ", cantidad_reabastecer)
 
-        cantidad_pedir = calcular_reabastecimiento(
-            stock_actual,
-            stock_minimo
-        )
-
-        print(f"Articulo: {nombre}")
-        print(f"Cantidad a solicitar: {cantidad_pedir}")
-        print()
-
-if __name__ == "__main__":
-    main()
+print()
+print("FIN DE LA LISTA")
+print()
